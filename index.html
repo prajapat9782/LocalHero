@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalHero | Find Trusted Local Help When You Need It Most</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563EB', /* Main Primary */
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#ecfdf5',
+                            500: '#10B981', /* Main Secondary */
+                            600: '#059669',
+                        },
+                        accent: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#F59E0B', /* Main Accent */
+                            600: '#d97706',
+                        },
+                        surface: '#F8FAFC',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'float': '0 20px 40px -4px rgba(0, 0, 0, 0.08)',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1e293b; /* Slate 800 */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Map Grid Background Pattern */
+        .bg-grid-pattern {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Mobile Phone Mockup CSS */
+        .phone-frame {
+            border: 12px solid #0f172a;
+            border-radius: 2.5rem;
+            position: relative;
+            background: #f8fafc;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 24px;
+            background: #0f172a;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 20;
+        }
+
+        /* Custom Map Background for mockups */
+        .mock-map-bg {
+            background-color: #e2e8f0;
+            background-image: 
+                linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%, #cbd5e1), 
+                linear-gradient(45deg, #cbd5e1 25%, transparent 25%, transparent 75%, #cbd5e1 75%, #cbd5e1);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
+                        <i class="ph-fill ph-hands-clapping text-2xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-gray-900">Local<span class="text-primary-600">Hero</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#how-it-works" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">How it Works</a>
+                    <a href="#categories" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Services</a>
+                    <a href="#emergency" class="text-gray-600 hover:text-accent-500 font-medium transition-colors flex items-center gap-1">
+                        <i class="ph-fill ph-warning-circle text-accent-500"></i> Emergency
+                    </a>
+                </nav>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-gray-600 hover:text-gray-900 font-medium font-medium transition-colors">Log in</a>
+                    <a href="#" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-full font-semibold transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                        Join as Provider
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 p-2">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#how-it-works" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">How it Works</a>
+                <a href="#categories" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Services</a>
+                <a href="#emergency" class="block px-3 py-3 rounded-md text-base font-medium text-accent-600 hover:bg-accent-50 flex items-center gap-2">
+                    <i class="ph-fill ph-warning-circle"></i> Emergency Help
+                </a>
+                <div class="border-t border-gray-100 pt-4 mt-2">
+                    <a href="#" class="block w-full text-center bg-gray-100 text-gray-900 px-5 py-3 rounded-xl font-medium mb-3">Log in</a>
+                    <a href="#" class="block w-full text-center bg-primary-600 text-white px-5 py-3 rounded-xl font-semibold shadow-md">Join as Provider</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-surface">
+        <!-- Background Decorations -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 bg-grid-pattern opacity-40"></div>
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-secondary-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-40 w-72 h-72 bg-accent-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                
+                <!-- Hero Content -->
+                <div class="text-left z-10 reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm mb-6">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-500"></span>
+                        </span>
+                        <span class="text-sm font-semibold text-gray-700">10,000+ Providers Ready to Help</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-6">
+                        Find Trusted <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">Local Help</span><br>
+                        When You Need It.
+                    </h1>
+                    
+                    <p class="text-lg lg:text-xl text-gray-600 max-w-xl mb-8 leading-relaxed">
+                        Connect with nearby service providers, businesses, community helpers, and volunteers in minutes. Real people, real reviews, instant help.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <i class="ph ph-magnifying-glass text-xl"></i> Find Help Near Me
+                        </button>
+                        <button class="bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                            Join as Provider
+                        </button>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="mt-10 pt-8 border-t border-gray-200 flex items-center gap-6 text-sm font-medium text-gray-500">
+                        <div class="flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-secondary-500 text-lg"></i> Verified Profiles</div>
+                        <div class="flex items-center gap-1.5"><i class="ph-fill ph-star text-accent-500 text-lg"></i> Community Reviews</div>
+                        <div class="flex items-center gap-1.5"><i class="ph-fill ph-map-pin text-primary-500 text-lg"></i> 50+ Categories</div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Interactive CSS Mockup) -->
+                <div class="relative mx-auto w-full max-w-md lg:ml-auto reveal reveal-delay-2 lg:h-[650px] flex justify-center items-center">
+                    
+                    <!-- Floating Badge 1 -->
+                    <div class="absolute top-10 -left-8 lg:-left-12 bg-white p-4 rounded-2xl shadow-float z-30 animate-float flex items-center gap-4 border border-gray-100">
+                        <div class="w-12 h-12 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-2xl">
+                            <i class="ph-fill ph-lightning"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Electrician Found!</p>
+                            <p class="text-xs text-gray-500">0.2 miles away</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge 2 -->
+                    <div class="absolute bottom-20 -right-4 lg:-right-12 bg-white p-4 rounded-2xl shadow-float z-30 animate-float border border-gray-100" style="animation-delay: 2s;">
+                        <div class="flex items-center gap-3">
+                            <img src="https://placehold.co/100x100/10B981/ffffff?text=SJ" alt="User" class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                            <div>
+                                <div class="flex text-accent-500 text-xs mb-0.5">
+                                    <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="font-bold text-gray-900 text-xs">"Saved my day!"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- The Phone -->
+                    <div class="phone-frame w-[320px] h-[640px] z-20 flex flex-col relative">
+                        <div class="phone-notch"></div>
+                        
+                        <!-- App Header -->
+                        <div class="bg-white pt-10 pb-4 px-6 shadow-sm z-10">
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">Your Location</p>
+                                    <p class="text-sm font-bold text-gray-900 flex items-center gap-1">
+                                        Downtown, City <i class="ph-fill ph-caret-down text-primary-500"></i>
+                                    </p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                                    <i class="ph ph-user text-gray-600"></i>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" placeholder="What do you need help with?" class="w-full bg-gray-100 text-sm rounded-xl py-3 pl-10 pr-4 outline-none border border-transparent focus:border-primary-300 focus:bg-white transition-all">
+                            </div>
+                        </div>
+
+                        <!-- App Map Area -->
+                        <div class="flex-grow relative bg-gray-100 overflow-hidden">
+                            <div class="absolute inset-0 mock-map-bg"></div>
+                            
+                            <!-- Map Pins -->
+                            <div class="absolute top-1/4 left-1/4 w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white z-10 animate-pulse">
+                                <i class="ph-fill ph-wrench text-xs"></i>
+                            </div>
+                            <div class="absolute top-1/2 right-1/3 w-8 h-8 bg-secondary-500 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white z-10">
+                                <i class="ph-fill ph-drop text-xs"></i>
+                            </div>
+                            <div class="absolute bottom-1/3 left-1/3 w-8 h-8 bg-accent-500 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white z-10">
+                                <i class="ph-fill ph-car text-xs"></i>
+                            </div>
+
+                            <!-- Bottom Sheet / Cards -->
+                            <div class="absolute bottom-0 left-0 w-full bg-white rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-5 pt-6 z-20">
+                                <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4"></div>
+                                <h3 class="font-bold text-gray-900 mb-3 text-sm">Nearby Helpers</h3>
+                                
+                                <!-- Mock Card -->
+                                <div class="bg-white border border-gray-100 rounded-xl p-3 shadow-sm flex items-center gap-3 mb-3 relative overflow-hidden">
+                                    <div class="w-12 h-12 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600 flex-shrink-0">
+                                        <i class="ph-fill ph-wrench text-xl"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <div class="flex justify-between items-start">
+                                            <h4 class="font-bold text-sm text-gray-900">Mike's Electric</h4>
+                                            <span class="text-xs font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">0.2m</span>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mb-1">Electrician • Verified</p>
+                                        <div class="flex items-center text-xs font-medium text-gray-700">
+                                            <i class="ph-fill ph-star text-accent-500 mr-1"></i> 4.9 (120 reviews)
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mock Card 2 -->
+                                <div class="bg-white border border-gray-100 rounded-xl p-3 shadow-sm flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-lg bg-secondary-50 flex items-center justify-center text-secondary-500 flex-shrink-0">
+                                        <i class="ph-fill ph-drop text-xl"></i>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <div class="flex justify-between items-start">
+                                            <h4 class="font-bold text-sm text-gray-900">Sarah Plumbing</h4>
+                                            <span class="text-xs font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">0.8m</span>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mb-1">Plumber • Community Added</p>
+                                        <div class="flex items-center text-xs font-medium text-gray-700">
+                                            <i class="ph-fill ph-star text-accent-500 mr-1"></i> 4.7 (85 reviews)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-brand-primary font-bold tracking-wide text-primary-600 uppercase text-sm mb-3">The Challenge</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Finding Reliable Local Help Shouldn't Be Difficult</h3>
+                <p class="text-lg text-gray-600">When people face an urgent issue, they often don't know who nearby can help. Traditional search engines fail at hyperlocal, community-level trust.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pain Point 1 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform reveal reveal-delay-1">
+                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-3xl mb-6">
+                        <i class="ph ph-hourglass-high"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Emergencies Take Too Long</h4>
+                    <p class="text-gray-600 leading-relaxed">When a pipe bursts or power goes out, scrolling through outdated directories wastes precious time.</p>
+                </div>
+                
+                <!-- Pain Point 2 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform reveal reveal-delay-2">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-3xl mb-6">
+                        <i class="ph ph-shield-warning"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Trust is Hard to Verify</h4>
+                    <p class="text-gray-600 leading-relaxed">It's risky inviting strangers into your home without a reliable review system or verification process.</p>
+                </div>
+
+                <!-- Pain Point 3 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 shadow-soft hover:-translate-y-1 transition-transform reveal reveal-delay-3">
+                    <div class="w-14 h-14 rounded-2xl bg-gray-100 text-gray-500 flex items-center justify-center text-3xl mb-6">
+                        <i class="ph ph-wifi-slash"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Hidden Local Talent</h4>
+                    <p class="text-gray-600 leading-relaxed">Many highly skilled local workers and small businesses have zero digital presence and remain invisible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="py-24 bg-primary-900 text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 40L40 0H20L0 20M40 40V20L20 40" fill="none" stroke="currentColor" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-secondary-400 font-bold tracking-wide uppercase text-sm mb-3 text-secondary-500">The Solution</h2>
+                    <h3 class="text-4xl md:text-5xl font-extrabold mb-6">Meet LocalHero</h3>
+                    <p class="text-lg text-primary-100 mb-8 leading-relaxed">
+                        We bring together local providers, businesses, volunteers, and community helpers into one trusted platform. Your neighborhood's digital address book for getting things done.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-primary-800 p-1.5 rounded-full text-secondary-400"><i class="ph-bold ph-check"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold">Find nearby help instantly</h4>
+                                <p class="text-primary-200 text-sm mt-1">Location-based matching connects you with the closest available help.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-primary-800 p-1.5 rounded-full text-secondary-400"><i class="ph-bold ph-check"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold">Read real, local reviews</h4>
+                                <p class="text-primary-200 text-sm mt-1">Feedback from people in your own community ensures high quality.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-primary-800 p-1.5 rounded-full text-secondary-400"><i class="ph-bold ph-check"></i></div>
+                            <div>
+                                <h4 class="text-xl font-bold">View verification badges</h4>
+                                <p class="text-primary-200 text-sm mt-1">Know exactly who you are hiring with our multi-step trust checks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Element -->
+                <div class="relative reveal reveal-delay-2">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-3xl transform rotate-3 scale-105 opacity-50 blur-lg"></div>
+                    <div class="bg-white rounded-3xl p-8 relative shadow-2xl text-gray-900">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                            <div class="font-bold text-lg">Trusted Provider Profile</div>
+                            <div class="text-secondary-500"><i class="ph-fill ph-seal-check text-2xl"></i></div>
+                        </div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="https://placehold.co/150x150/2563EB/ffffff?text=JD" alt="Provider" class="w-20 h-20 rounded-full border-4 border-surface">
+                            <div>
+                                <h4 class="text-xl font-bold">John Doe's Carpentry</h4>
+                                <p class="text-gray-500 text-sm">Carpenter • 1.2 miles away</p>
+                                <div class="flex items-center mt-1">
+                                    <i class="ph-fill ph-star text-accent-500"></i>
+                                    <i class="ph-fill ph-star text-accent-500"></i>
+                                    <i class="ph-fill ph-star text-accent-500"></i>
+                                    <i class="ph-fill ph-star text-accent-500"></i>
+                                    <i class="ph-fill ph-star text-accent-500"></i>
+                                    <span class="text-sm font-medium ml-2 text-gray-700">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mb-6">
+                            <span class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-bold border border-green-100">ID Verified</span>
+                            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-bold border border-blue-100">Community Added</span>
+                        </div>
+                        <button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-bold transition-colors">
+                            Reveal Contact Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-primary-600 font-bold tracking-wide uppercase text-sm mb-3">Simple Process</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900">How LocalHero Works</h3>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-200 -translate-y-1/2 z-0 rounded-full"></div>
+                
+                <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="text-center reveal reveal-delay-1">
+                        <div class="w-16 h-16 mx-auto bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-xl font-bold text-primary-600 shadow-md mb-4 relative z-10">
+                            1
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Search Location</h4>
+                        <p class="text-sm text-gray-600">Enter your area or let us detect your current location.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="text-center reveal reveal-delay-2">
+                        <div class="w-16 h-16 mx-auto bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-xl font-bold text-primary-600 shadow-md mb-4 relative z-10">
+                            2
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Browse Services</h4>
+                        <p class="text-sm text-gray-600">Choose from 50+ categories or post a custom request.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="text-center reveal reveal-delay-3">
+                        <div class="w-16 h-16 mx-auto bg-primary-600 border-4 border-primary-100 rounded-full flex items-center justify-center text-xl font-bold text-white shadow-md mb-4 relative z-10 shadow-primary-500/50">
+                            3
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Compare & Trust</h4>
+                        <p class="text-sm text-gray-600">Check ratings, reviews, and verification badges.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="text-center reveal reveal-delay-3">
+                        <div class="w-16 h-16 mx-auto bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-xl font-bold text-primary-600 shadow-md mb-4 relative z-10">
+                            4
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Connect Directly</h4>
+                        <p class="text-sm text-gray-600">Reveal contact details and hire your local hero.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-primary-600 font-bold tracking-wide uppercase text-sm mb-3">Explore Services</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900">What do you need help with?</h3>
+                </div>
+                <a href="#" class="text-primary-600 font-semibold hover:text-primary-700 mt-4 md:mt-0 flex items-center gap-1 group">
+                    View all 50+ categories <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 reveal reveal-delay-1">
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-blue-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-lightning"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Electrician</h4>
+                </a>
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-cyan-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-drop"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Plumber</h4>
+                </a>
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-amber-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-hammer"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Carpenter</h4>
+                </a>
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-gray-700 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-car"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Mechanic</h4>
+                </a>
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-indigo-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-device-mobile"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Mobile Repair</h4>
+                </a>
+                <!-- Category Card -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-teal-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-wind"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">AC Repair</h4>
+                </a>
+                <!-- Row 2 -->
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-purple-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-books"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Tutor</h4>
+                </a>
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-red-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-heartbeat"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Healthcare</h4>
+                </a>
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-sky-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-broom"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Cleaning</h4>
+                </a>
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-green-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-potted-plant"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Gardening</h4>
+                </a>
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-pink-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-hand-heart"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Volunteers</h4>
+                </a>
+                <a href="#" class="bg-surface border border-gray-100 rounded-2xl p-6 text-center hover:shadow-float hover:-translate-y-1 hover:border-primary-200 transition-all group cursor-pointer">
+                    <div class="w-14 h-14 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl text-orange-500 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-storefront"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-sm">Local Biz</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Created Profiles -->
+    <section class="py-20 bg-primary-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-primary-100">
+                <div class="grid lg:grid-cols-2">
+                    <div class="p-10 lg:p-16 reveal">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary-700 text-xs font-bold uppercase tracking-wide mb-6">
+                            <i class="ph-fill ph-users-three"></i> Unique Feature
+                        </div>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Every Local Hero Deserves Visibility</h3>
+                        <p class="text-lg text-gray-600 mb-8">
+                            Many highly skilled providers don't know how to use modern apps. LocalHero empowers you to create profiles on behalf of the trusted workers you know.
+                        </p>
+                        
+                        <!-- Visual Workflow List -->
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold">1</div>
+                                    <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-bold text-gray-900">Community Creates Profile</h4>
+                                    <p class="text-sm text-gray-500">You add their basic details and skill.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center font-bold">2</div>
+                                    <div class="w-0.5 h-full bg-gray-200 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-bold text-gray-900">Provider Gets Discovered</h4>
+                                    <p class="text-sm text-gray-500">They start receiving leads via regular SMS or calls.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-8 h-8 rounded-full bg-secondary-100 text-secondary-600 flex items-center justify-center font-bold"><i class="ph-bold ph-check"></i></div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Provider Claims & Verifies</h4>
+                                    <p class="text-sm text-gray-500">They can claim the profile anytime to build their digital reputation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side Graphic -->
+                    <div class="bg-primary-600 p-10 lg:p-16 flex items-center justify-center relative overflow-hidden reveal reveal-delay-2">
+                        <!-- Abstract shapes -->
+                        <div class="absolute inset-0 opacity-20">
+                            <div class="absolute top-10 left-10 w-32 h-32 rounded-full border-4 border-white"></div>
+                            <div class="absolute bottom-10 right-10 w-48 h-48 rounded-full border-4 border-white"></div>
+                        </div>
+
+                        <!-- Card UI -->
+                        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm relative z-10 transform rotate-2 hover:rotate-0 transition-transform">
+                            <div class="absolute -top-4 -right-4 bg-accent-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Community Added</div>
+                            <h4 class="font-bold text-xl mb-1">Raj's Auto Repair</h4>
+                            <p class="text-gray-500 text-sm mb-4">Added by Sarah J.</p>
+                            
+                            <div class="bg-gray-50 rounded-xl p-4 mb-4 border border-gray-100">
+                                <p class="text-sm italic text-gray-600">"Raj has been fixing cars in our neighborhood for 20 years. He doesn't have a smartphone, but he's the best!"</p>
+                            </div>
+
+                            <button class="w-full bg-primary-50 text-primary-700 py-2 rounded-lg font-bold border border-primary-200">
+                                Call Raj (SMS Supported)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Help Section -->
+    <section id="emergency" class="py-20 bg-accent-500 text-white relative">
+        <!-- Warning stripes pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, #000 20px, #000 40px);"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <div class="w-20 h-20 mx-auto bg-white/20 rounded-full flex items-center justify-center text-5xl mb-6 backdrop-blur-sm">
+                <i class="ph-fill ph-siren"></i>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Need Help Right Now?</h2>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto mb-10">
+                Water leakage, power failure, or a vehicle breakdown? Find available emergency providers who can reach you immediately.
+            </p>
+
+            <div class="bg-white rounded-2xl p-4 md:p-6 shadow-2xl max-w-3xl mx-auto flex flex-col md:flex-row gap-4 items-center">
+                <div class="flex-grow w-full relative">
+                    <i class="ph-bold ph-warning-circle absolute left-4 top-1/2 -translate-y-1/2 text-accent-500 text-xl"></i>
+                    <select class="w-full bg-gray-50 text-gray-900 border-2 border-gray-200 rounded-xl py-4 pl-12 pr-4 font-bold outline-none focus:border-accent-500 appearance-none cursor-pointer">
+                        <option>Select Emergency Type</option>
+                        <option>Plumbing Leak</option>
+                        <option>Electrical Outage</option>
+                        <option>Vehicle Breakdown</option>
+                        <option>Medical Transport</option>
+                        <option>Lockout</option>
+                    </select>
+                </div>
+                <button class="w-full md:w-auto bg-gray-900 hover:bg-black text-white px-8 py-4 rounded-xl font-bold transition-colors whitespace-nowrap flex items-center justify-center gap-2">
+                    Find Emergency Help <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-surface border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" id="stats-section">
+                <div class="reveal reveal-delay-1">
+                    <div class="text-4xl md:text-5xl font-extrabold text-primary-600 mb-2">
+                        <span class="counter" data-target="10000">0</span>+
+                    </div>
+                    <div class="text-gray-600 font-medium">Providers</div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="text-4xl md:text-5xl font-extrabold text-primary-600 mb-2">
+                        <span class="counter" data-target="100">0</span>k+
+                    </div>
+                    <div class="text-gray-600 font-medium">Searches</div>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="text-4xl md:text-5xl font-extrabold text-primary-600 mb-2">
+                        <span class="counter" data-target="50">0</span>+
+                    </div>
+                    <div class="text-gray-600 font-medium">Categories</div>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="text-4xl md:text-5xl font-extrabold text-secondary-500 mb-2">
+                        <span class="counter" data-target="95">0</span>%
+                    </div>
+                    <div class="text-gray-600 font-medium">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Provider Benefits -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-primary-600 font-bold tracking-wide uppercase text-sm mb-3">Join The Network</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900">Why Become a LocalHero?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 text-center reveal reveal-delay-1">
+                    <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">For Individuals</h4>
+                    <p class="text-gray-600 mb-6">Get discovered instantly, receive more local leads, and build a trusted digital reputation.</p>
+                    <ul class="text-left text-sm space-y-2 text-gray-600 mb-6">
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Free profile creation</li>
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Set your own hours</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 text-center reveal reveal-delay-2 relative shadow-lg transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary-600 text-white text-xs font-bold px-3 py-1 rounded-full">Most Popular</div>
+                    <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-storefront"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">For Small Businesses</h4>
+                    <p class="text-gray-600 mb-6">Increase visibility in your specific neighborhood and showcase your full range of services.</p>
+                    <ul class="text-left text-sm space-y-2 text-gray-600 mb-6">
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Business verification badge</li>
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Customer review management</li>
+                    </ul>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-surface p-8 rounded-2xl border border-gray-100 text-center reveal reveal-delay-3">
+                    <div class="w-16 h-16 mx-auto bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="ph-fill ph-hand-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">For Volunteers</h4>
+                    <p class="text-gray-600 mb-6">Help your community during crises, build local trust, and connect with neighbors in need.</p>
+                    <ul class="text-left text-sm space-y-2 text-gray-600 mb-6">
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Community hero badge</li>
+                        <li class="flex gap-2 items-center"><i class="ph-bold ph-check text-secondary-500"></i> Flexible commitments</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center reveal">
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-lg hover:-translate-y-1">
+                    Create Provider Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-surface">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4 reveal reveal-delay-1">
+                <!-- FAQ Item 1 -->
+                <details class="group bg-white rounded-2xl border border-gray-200 open:shadow-md transition-all">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-gray-900">
+                        <span>Is LocalHero free to use?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="ph-bold ph-caret-down text-primary-600"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 p-6 pt-0 leading-relaxed">
+                        Yes! Searching for help, viewing profiles, and contacting providers is completely free for users. Providers can also create basic profiles for free.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="group bg-white rounded-2xl border border-gray-200 open:shadow-md transition-all">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-gray-900">
+                        <span>How are providers verified?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="ph-bold ph-caret-down text-primary-600"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 p-6 pt-0 leading-relaxed">
+                        We use a multi-tiered verification system. This includes phone number verification, identity document checks (for the ID Verified badge), and business registration checks for companies.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="group bg-white rounded-2xl border border-gray-200 open:shadow-md transition-all">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-gray-900">
+                        <span>Can I create a profile for someone else?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="ph-bold ph-caret-down text-primary-600"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 p-6 pt-0 leading-relaxed">
+                        Absolutely. Our "Community Created Profiles" feature allows you to vouch for skilled locals who might not be digitally savvy. They will receive an SMS notifying them of leads and can claim the profile anytime.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="group bg-white rounded-2xl border border-gray-200 open:shadow-md transition-all">
+                    <summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-gray-900">
+                        <span>How does Reveal Contact work?</span>
+                        <span class="transition group-open:rotate-180">
+                            <i class="ph-bold ph-caret-down text-primary-600"></i>
+                        </span>
+                    </summary>
+                    <div class="text-gray-600 p-6 pt-0 leading-relaxed">
+                        To prevent spam, contact details are hidden until you click "Reveal Contact Info". This helps us track the quality of leads and ensures providers only get genuine requests.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gray-900"></div>
+        <!-- Gradient orb -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-600 rounded-full mix-blend-screen filter blur-[100px] opacity-30 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Your Next Local Hero Is Just Around the Corner</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Join thousands of neighbors using LocalHero to build a stronger, more connected community.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-primary-600 hover:bg-primary-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-primary-500/50 hover:-translate-y-1">
+                    Find Help Near Me
+                </button>
+                <button class="bg-transparent hover:bg-white/10 text-white border border-gray-500 px-8 py-4 rounded-xl font-bold text-lg transition-all">
+                    Join LocalHero
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 pt-20 pb-10 border-t border-gray-800 text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
+                <!-- Brand col -->
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center text-white">
+                            <i class="ph-fill ph-hands-clapping text-xl"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-white">Local<span class="text-primary-500">Hero</span></span>
+                    </div>
+                    <p class="text-sm mb-6 max-w-xs leading-relaxed">
+                        The hyperlocal community directory connecting you with trusted local service providers, businesses, and volunteers.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors"><i class="ph-fill ph-x-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links col 1 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Platform</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Search Providers</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Post a Request</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Emergency Help</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Categories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links col 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Providers</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Become a Provider</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Business Solutions</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Trust & Safety</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Success Stories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links col 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Contact Support</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-primary-400 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 LocalHero. All Rights Reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <span>Made with <i class="ph-fill ph-heart text-red-500"></i> for local communities.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = mobileMenuBtn.querySelector('i');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.replace('ph-x', 'ph-list');
+                } else {
+                    menuIcon.classList.replace('ph-list', 'ph-x');
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.replace('ph-x', 'ph-list');
+                });
+            });
+
+            // Scroll Reveal Animation Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Statistics Counter Animation Logic
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                const [entry] = entries;
+                if (entry.isIntersecting && !hasCounted) {
+                    hasCounted = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // ms
+                        const increment = target / (duration / 16); // 60fps
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('stats-section');
+            if(statsSection) {
+                counterObserver.observe(statsSection);
+            }
+
+            // Navbar Glass effect on scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    header.classList.add('shadow-md');
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                } else {
+                    header.classList.remove('shadow-md');
+                    header.style.background = 'rgba(255, 255, 255, 0.85)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
